@@ -6,23 +6,26 @@ class Solution {
             hm.put(wordDict.get(i),1);
         }
         List<String> arr = new ArrayList<>();
-        formWordBreak(s, 0, hm,arr);
+        StringBuilder sb = new StringBuilder(s);
+        formWordBreak(sb, 0, hm,arr);
         return arr;
     }
-    public void formWordBreak(String s, int i, HashMap<String,Integer> hm, List<String> arr)
+    public void formWordBreak(StringBuilder s, int i, HashMap<String,Integer> hm, List<String> arr)
     {
         if(i >= s.length())
         {
-            arr.add(s.substring(0,s.length()-1));
+            arr.add(s.substring(0,s.length()-1).toString());
             return;
         }
         for(int j=i+1;j<=s.length();j++)
         {
             if(hm.containsKey(s.substring(i,j)))
             {
-               s = s.substring(0,j)+" "+s.substring(j);
+               String s1 = s.substring(0,j);
+               String s2 = s.substring(j);
+               s = new StringBuilder(s1+" "+s2);
                formWordBreak(s,j+1,hm,arr);
-               s = s.substring(0,j)+s.substring(j+1);
+               s.delete(j,j+1);
             }
         }
     }
