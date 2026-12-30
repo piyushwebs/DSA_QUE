@@ -21,9 +21,7 @@ class Solution {
         {
             if(hm.containsKey(s.substring(i,j)))
             {
-               String s1 = s.substring(0,j);
-               String s2 = s.substring(j);
-               s = new StringBuilder(s1+" "+s2);
+               s.insert(j," ");
                formWordBreak(s,j+1,hm,arr);
                s.delete(j,j+1);
             }
